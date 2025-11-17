@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ギャルマインド診断｜CGOドットコム</title>
+  <meta name="description" content="ギャルマインド指数（自分軸・直観性・ポジティブ思考）を測る診断。1問ずつハートでサクサク回答して、結果は10段階レベルと画像で表示！">
+
+<meta property="og:title" content="ギャルマインド診断💖">
+<meta property="og:description" content="あなたのギャルマインド指数をチェックしよ💅✨">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://garmin1016.github.io/galmind/">
+<meta property="og:image" content="https://garmin1016.github.io/galmind/assets/result_level1.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ギャルマインド診断💖">
+<meta name="twitter:description" content="あなたのギャルマインド指数をチェックしよ💅✨">
+<meta name="twitter:image" content="https://garmin1016.github.io/galmind/assets/result_level1.png">
+
+  
+  <style>
+    :root{
+      --bg:#fff6fb;
+      --card:#ffffff;
+      --ink:#2a1a24;
+      --muted:#7d6c78;
+      --accentA:#ff76c3;
+      --accentB:#a06bff;
+      --ring:rgba(255,118,195,.5);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1400px 80% at 70% -10%, #ffe9f7 0%, rgba(255,233,247,0) 60%),
+                 radial-gradient(1200px 70% at 0% 100%, #efe5ff 0%, rgba(239,229,255,0) 60%), var(--bg);
+      color:var(--ink);
+      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height:1.6;
+    }
+    /* Fixed header */
+    .appbar{
+      position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:12px;
+      padding:10px 16px; background:rgba(255,255,255,.7); backdrop-filter: blur(10px);
+      border-bottom:1px solid #f7d6ee; box-shadow:0 6px 24px rgba(160,107,255,.08);
+    }
+    .logo{height:48px; width:auto}
+    .brand{font-weight:800; letter-spacing:.02em; font-size:18px}
+    .wrap{max-width:960px; margin:24px auto; padding:0 16px}
+    .card{background:var(--card); border:1px solid #f7d6ee; border-radius:20px; padding:20px;
+          box-shadow:0 20px 60px rgba(160,107,255,.08)}
+    h1{margin:0 0 6px; font-size:26px}
+    p.lead{margin:8px 0 18px; color:var(--muted)}
+    /* progress */
+    .progress{height:10px; background:#ffe0f2; border-radius:999px; overflow:hidden; border:1px solid #ffd1ec}
+    .bar{height:100%; width:0%; background:linear-gradient(90deg, var(--accentA), var(--accentB));
+         box-shadow:0 0 20px rgba(255,118,195,.5) inset}
+    /* form */
+    .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .grid > div{display:flex; flex-direction:column; gap:6px}
+    label{font-size:13px; color:var(--muted)}
+    input, select{
+      border:1.5px solid #f0d0ea; border-radius:12px; padding:12px 14px; outline:0;
+      background:#fff; font-size:16px;
+    }
+    input:focus, select:focus{border-color:var(--accentA); box-shadow:0 0 0 4px var(--ring)}
+    .btn{appearance:none; border:0; padding:12px 18px; border-radius:14px; color:#fff; font-weight:700;
+         background:linear-gradient(180deg, var(--accentA), var(--accentB));
+         box-shadow:0 10px 24px rgba(255,118,195,.35), 0 4px 12px rgba(160,107,255,.25);
+         cursor:pointer}
+    .btn:disabled{opacity:.6; cursor:not-allowed}
+    .footer{margin:18px 0 0; color:var(--muted); font-size:12px; text-align:center}
+    /* question card */
+    .qcard{display:flex; flex-direction:column; gap:14px; padding:18px; border:1px solid #f7d6ee; border-radius:18px}
+    .qnum{display:inline-flex; align-items:center; gap:8px; font-weight:800; color:#7f3da9}
+    .qtext{font-size:18px; font-weight:700}
+    .scale{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+    .label-s{font-size:12px; color:var(--muted)}
+    /* heart items */
+    .heart{
+      width:42px; height:42px; border-radius:12px; border:1.5px solid #ffd7ef;
+      background:linear-gradient(180deg, #fff, #fff5fb);
+      display:grid; place-items:center; cursor:pointer; transition:.12s;
+      box-shadow:0 4px 10px rgba(160,107,255,.12);
+    }
+    .heart span{
+      font-size:22px; filter: drop-shadow(0 1px 0 rgba(255,255,255,.9));
+      background: -webkit-linear-gradient(45deg, var(--accentA), var(--accentB));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .heart[data-active="true"]{
+      transform: translateY(-1px) scale(1.04);
+      border-color:#ffb6e6;
+      box-shadow:0 8px 18px rgba(255,118,195,.25), 0 3px 10px rgba(160,107,255,.2);
+      background:linear-gradient(180deg, #fff, #ffe9f7);
+    }
+    .scale.large .heart{width:48px; height:48px}
+    .scale.small .heart{width:36px; height:36px}
+    .meaning{display:flex; gap:8px; justify-content:space-between; color:var(--muted); font-size:12px}
+    .nav{display:flex; gap:10px; justify-content:flex-end}
+    .hidden{display:none !important}
+    /* result */
+    .resultHead{display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center}
+    .score{
+      font-size:42px; font-weight:900;
+      background:linear-gradient(45deg, var(--accentA), var(--accentB));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      text-shadow:0 2px 0 rgba(255,255,255,.7);
+    }
+    .resultImg{width:100%; border-radius:16px; border:1px solid #f7d6ee; background:#fff}
+    .share{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+    .sbtn{background:#fff; border:1.5px solid #f0d0ea; color:var(--ink); padding:10px 12px; border-radius:12px; cursor:pointer}
+    .sbtn:hover{box-shadow:0 6px 14px rgba(160,107,255,.12)}
+    @media (max-width: 720px){
+      .grid{grid-template-columns:1fr}
+      .logo{height:42px}
+      .qtext{font-size:17px}
+    }
+  </style>
+</head>
+<body>
+  <header class="appbar">
+    <img src="assets/logo.png" alt="CGOドットコム" class="logo">
+    <div class="brand">ギャルマインド診断</div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" id="intro">
+      <h1>ギャルマインド指数とは？💖</h1>
+      <p class="lead">
+        ギャルマインド指数とは、企業におけるあなたの <b>「自分軸」💫「直観性」✨「ポジティブ思考」🌈</b> の3つの力がどれくらい発揮されているかを測る、合同会社CGOドットコムの独自指標だよ。
+        診断を定期的に行うことで自分の変化や成長度を可視化でき、チーム全体のギャルマインドを数値化することでコミュニケーション課題の改善やイノベーション人材の育成にも役立ちます。
+      </p>
+
+      <div class="progress" aria-label="progress"><div class="bar" id="bar"></div></div>
+
+      <div style="height:10px"></div>
+
+      <div class="grid">
+        <div>
+          <label>お名前</label>
+          <input id="name" placeholder="ニックネームでもOK">
+        </div>
+        <div>
+          <label>メールアドレス</label>
+          <input id="email" placeholder="example@company.jp">
+        </div>
+
+        <div>
+          <label>所属（会社・部署など）</label>
+          <input id="org" placeholder="CGOドットコム">
+        </div>
+        <div>
+          <label>役職</label>
+          <input id="role" placeholder="ディレクター など">
+        </div>
+
+        <div>
+          <label>性別</label>
+          <select id="gender">
+            <option value="">未選択</option>
+            <option>女性</option><option>男性</option><option>その他</option><option>回答しない</option>
+          </select>
+        </div>
+        <div>
+          <label>年齢</label>
+          <input id="age" placeholder="28 など">
+        </div>
+      </div>
+
+      <div class="footer">
+        入力後、下のボタンから診断をスタートしてね💅
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top:14px">
+        <button class="btn" id="start">診断スタート💖</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="quiz">
+      <div class="qcard">
+        <div class="qnum"><span id="qnum">Q1</span><span class="label-s" id="counter">0/19</span></div>
+        <div class="qtext" id="qtext">ここに質問が表示されます</div>
+        <div class="meaning" id="meaningTop"></div>
+        <div class="scale" id="scale"></div>
+        <div class="meaning" id="meaningBtm"></div>
+      </div>
+      <div class="nav">
+        <button class="sbtn" id="backBtn">戻る</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result">
+      <div class="resultHead">
+        <div class="score" id="scoreTxt">あなたのギャルマインド指数：-- 点</div>
+        <img id="resultImg" class="resultImg" alt="結果画像">
+      </div>
+      <div style="height:10px"></div>
+      <div class="share">
+        <button class="sbtn" id="shareX">Xでシェア</button>
+        <button class="sbtn" id="shareLINE">LINEでシェア</button>
+        <button class="sbtn" id="copyLink">リンクをコピー</button>
+      </div>
+    </section>
+
+  </main>
+  
+<script>
+// === Google Sheets 送信用（あなたのGAS URLをそのまま入れる） ===
+const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwzrE23GIyyYh1iokhnogTfq83lhLmiS-06GDPBu_AfO9GbAEqjgAIPf4-SM0tm4BzYjQ/exec';
+</script>
+  
+  <script>
+    // ====== Data ======
+    const QUESTIONS = [
+      "会社の中で「やってみたい💝」と思うことがある〜〜〜？",
+      "今やっている仕事スキ？★",
+      "今よりもっと👆アゲ👆になりたい？",
+      "「私がやりたい仕事はこれダヨ❕」って言える？",
+      "社内で「この人の話聞いてみたい☺」って思ったときに、すぐに連絡できる✉？",
+      "自分最高ジャン〜♥って思う？",
+      "社内飲み会（食事会）で、周りに合わせず、自分が好きな食べ物/飲み物🥃を頼める？",
+      "ステキな意見を言った人に「いいじゃん〜🎵」って言える？",
+      "多少無理なことでも「ウチらならできるっしょ💪」って思える？",
+      "自分よりエライ人にも、自信をもって意見が言える✨？",
+      "自分らしい服や持ち物👗を会社でも身に着けている？",
+      "多少凹んでも「這い上がるぞ💪」と力が湧いてくる〜？",
+      "自分と違う意見が出たとき「それちがくない〜？💦」って言える？",
+      "いやなことにはすかさず「NO❕❕❕」って言える？",
+      "自分はなにか成し遂げられちゃうかも🌎と思ってる〜？",
+      "自分の「これだけは譲れないッ❣」ってモノ/コトってある〜？",
+      "考えるより体動いちゃう〜〜〜〜〜？💃",
+      "自分のスキ💝なところ３つ以上いえる〜？",
+      "自分の心には「自分軸・直感性・ポジティブ思考」がある〜〜〜？"
+    ];
+    const MEANINGS_5 = ["全く思わない😮‍💨","あんま思わない💭","どちらとも🤔","そう思うかも💡","めっちゃ思う💗"];
+    const MEANINGS_10_LEFT = "全く思わない😮‍💨";
+    const MEANINGS_10_RIGHT = "超わかる〜！💗";
+
+    // ====== State ======
+    let idx = -1; // start before first
+    const answers = {}; // 1-based index
+    const bar = document.getElementById('bar');
+
+    // ====== Elements ======
+    const elIntro = document.getElementById('intro');
+    const elQuiz  = document.getElementById('quiz');
+    const elRes   = document.getElementById('result');
+    const qnum = document.getElementById('qnum');
+    const counter = document.getElementById('counter');
+    const qtext = document.getElementById('qtext');
+    const scale = document.getElementById('scale');
+    const meaningTop = document.getElementById('meaningTop');
+    const meaningBtm = document.getElementById('meaningBtm');
+
+    function updateProgress(n){
+      const pct = Math.round((n)/19*100);
+      bar.style.width = pct + '%';
+    }
+
+    function makeHeart(val, active=false, size=""){
+      const b = document.createElement('button');
+      b.className = 'heart';
+      if(size==="large") b.classList.add('large');
+      b.dataset.val = String(val);
+      b.dataset.active = active ? "true":"false";
+      const span = document.createElement('span');
+      span.textContent = "💗";
+      b.appendChild(span);
+      b.addEventListener('click', ()=>{
+        saveAnswer(val);
+      });
+      return b;
+    }
+
+    function renderQuestion(){
+      const n = idx + 1;
+      qnum.textContent = "Q"+n;
+      counter.textContent = n + "/19";
+      qtext.textContent = QUESTIONS[idx];
+      scale.innerHTML = "";
+      meaningTop.innerHTML = ""; meaningBtm.innerHTML = "";
+
+      // hearts
+      if(n===19){
+        scale.className = 'scale large';
+        meaningTop.textContent = MEANINGS_10_LEFT;
+        meaningBtm.style.justifyContent = 'flex-end';
+        meaningBtm.textContent = MEANINGS_10_RIGHT;
+        for(let i=1;i<=10;i++){
+          const h = makeHeart(i, answers[n] && i<=answers[n] , i>=8? "large" : (i<=3? "small": ""));
+          scale.appendChild(h);
+        }
+      }else{
+        scale.className = 'scale';
+        // meaning line
+        const left = document.createElement('div'); left.textContent = MEANINGS_5[0];
+        const right = document.createElement('div'); right.textContent = MEANINGS_5[4];
+        meaningTop.appendChild(left); meaningTop.appendChild(right);
+        meaningTop.style.justifyContent = 'space-between';
+
+        for(let i=1;i<=5;i++){
+          const size = (i===5? "large" : (i===1? "small": ""));
+          const h = makeHeart(i, answers[n] && i<=answers[n], size);
+          scale.appendChild(h);
+        }
+      }
+      updateProgress(idx);
+    }
+
+    function saveAnswer(val){
+      const n = idx+1;
+      answers[n] = val;
+      // auto advance or show result
+      if(n>=19){ showResult(); }
+      else { idx++; renderQuestion(); }
+    }
+
+    function calcScore(){
+      let s = 0;
+      for(let i=1;i<=18;i++){ s += Number(answers[i] || 0); }
+      s += Number(answers[19] || 0);
+      return Math.max(0, Math.min(100, s));
+    }
+
+    function levelFromScore(s){
+      if(s>=95) return 10;
+      if(s>=90) return 9;
+      if(s>=80) return 8;
+      if(s>=70) return 7;
+      if(s>=60) return 6;
+      if(s>=50) return 5;
+      if(s>=40) return 4;
+      if(s>=30) return 3;
+      if(s>=20) return 2;
+      return 1;
+    }
+
+    function showResult(){
+      const score = calcScore();
+      const lv = levelFromScore(score);
+      // store
+      try{
+        const profile = {
+          name: document.getElementById('name').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          org: document.getElementById('org').value.trim(),
+          role: document.getElementById('role').value.trim(),
+          gender: document.getElementById('gender').value,
+          age: document.getElementById('age').value.trim(),
+          answers, score, lv, ts: Date.now()
+        };
+        localStorage.setItem('galmind_latest', JSON.stringify(profile));
+        // 例）localStorage 保存のすぐ下に追記する
+const payload = {
+  name: profile.name,
+  email: profile.email,
+  org: profile.org,
+  role: profile.role,
+  gender: profile.gender,
+  age: profile.age,
+  score: score,        // ← showResult() で計算済みの値を使う
+  level: lv,           // ← showResult() で出したレベル
+  answers: answers,    // 19問の回答オブジェクト
+  ua: navigator.userAgent,
+  page: location.href.split('?')[0],
+  referrer: document.referrer
+};
+sendToSheet(payload);
+        
+      }catch(e){}
+
+      // UI
+      document.getElementById('scoreTxt').textContent = `あなたのギャルマインド指数：${score} 点`;
+      const img = document.getElementById('resultImg');
+      img.src = `assets/result_level${lv}.png`;
+      // OGP画像も同じものに切り替える
+document.querySelector('meta[property="og:image"]')
+  ?.setAttribute("content", `https://garmin1016.github.io/galmind/assets/result_level${lv}.png`);
+
+document.querySelector('meta[name="twitter:image"]')
+  ?.setAttribute("content", `https://garmin1016.github.io/galmind/assets/result_level${lv}.png`);
+
+      img.alt = `レベル${lv}の結果画像`;
+
+      elQuiz.classList.add('hidden');
+      elIntro.classList.add('hidden');
+      elRes.classList.remove('hidden');
+
+      // share handlers
+      const url = new URL(location.href);
+      url.searchParams.set('s', String(score));
+      url.searchParams.set('lv', String(lv));
+      const shareText = `ギャルマインド指数は ${score} 点（Lv${lv}）でした💖 #ギャルマインド診断`;
+
+      document.getElementById('shareX').onclick = ()=>{
+        const tw = new URL('https://twitter.com/intent/tweet');
+        tw.searchParams.set('text', shareText);
+        tw.searchParams.set('url', url.toString());
+        window.open(tw.toString(), '_blank');
+      };
+      document.getElementById('shareLINE').onclick = ()=>{
+        const ln = new URL('https://social-plugins.line.me/lineit/share');
+        ln.searchParams.set('url', url.toString());
+        window.open(ln.toString(), '_blank');
+      };
+      document.getElementById('copyLink').onclick = async ()=>{
+        try{ await navigator.clipboard.writeText(url.toString()); alert('リンクをコピーしたよ💅'); }
+        catch(e){ prompt('このリンクをコピーしてね', url.toString()); }
+      };
+      updateProgress(19);
+    }
+
+    // Start
+    document.getElementById('start').addEventListener('click', ()=>{
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(!name || !email){ alert('お名前とメールだけ入れてね💖'); return; }
+      idx = 0;
+      elIntro.classList.add('hidden');
+      elQuiz.classList.remove('hidden');
+      renderQuestion();
+    });
+
+    document.getElementById('backBtn').addEventListener('click', ()=>{
+      if(idx<=0) { elQuiz.classList.add('hidden'); elIntro.classList.remove('hidden'); updateProgress(0); return; }
+      idx--; renderQuestion();
+    });
+
+    // restore if URL param exists
+    (function(){
+      const sp = new URLSearchParams(location.search);
+      const restoredScore = Number(sp.get('s') || 'NaN');
+      if(!Number.isNaN(restoredScore)){
+        // show level image directly
+        const lv = levelFromScore(restoredScore);
+        document.getElementById('scoreTxt').textContent = `あなたのギャルマインド指数：${restoredScore} 点`;
+        document.getElementById('resultImg').src = `assets/result_level${lv}.png`;
+        elIntro.classList.add('hidden'); elQuiz.classList.add('hidden'); elRes.classList.remove('hidden');
+        updateProgress(19);
+     }
+    })();
+  </script>
+
+<script>
+async function sendToSheet(payload){
+  try{
+    await fetch(SHEET_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',                        // ← プリフライト回避（GAS用）
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(payload)
+    });
+    return true;
+  }catch(e){
+    return false;
+  }
+}
+</script>
+
+</body>
+</html>
